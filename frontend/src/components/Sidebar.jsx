@@ -8,7 +8,8 @@ import {
   Sparkles,
   User,
   Settings,
-  LogOut
+  LogOut,
+  X
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { prefersReducedMotion } from "../utils/motionHelpers";
@@ -49,12 +50,29 @@ export default function Sidebar({
 
   useLayoutEffect(() => {
     updateIndicator();
-  }, [activePath]);
+  }, [activePath, isDrawerOpen]);
 
   useEffect(() => {
     window.addEventListener("resize", updateIndicator);
     return () => window.removeEventListener("resize", updateIndicator);
   }, [activePath]);
+
+  useEffect(() => {
+    document.body.classList.toggle("drawer-open", Boolean(isDrawerOpen));
+    if (!isDrawerOpen) {
+      return () => document.body.classList.remove("drawer-open");
+    }
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        onCloseDrawer();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.classList.remove("drawer-open");
+    };
+  }, [isDrawerOpen, onCloseDrawer]);
 
   const spawnRipple = (button, event) => {
     if (prefersReducedMotion() || !button) return;
@@ -108,6 +126,14 @@ export default function Sidebar({
             </span>
             <span className="brand-tagline">Your Smart Expense Companion</span>
           </div>
+          <button
+            type="button"
+            className="icon-btn sidebar-close-btn"
+            aria-label="Close navigation menu"
+            onClick={onCloseDrawer}
+          >
+            <X aria-hidden="true" />
+          </button>
         </div>
 
         <nav className="sidebar-nav" ref={navRef} aria-label="Dashboard Sections">

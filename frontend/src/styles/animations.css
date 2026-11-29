@@ -7,13 +7,30 @@
     animation: bgFadeIn var(--dur-slow) var(--ease-smooth) forwards;
   }
 
-  .sidebar {
-    opacity: 0;
-    transform: translateX(-28px);
+  .sidebar,
+  .nav-item {
+    opacity: 1;
+    transform: none;
   }
 
-  .is-loaded .sidebar {
-    animation: sidebarSlideIn var(--dur-slow) var(--ease-smooth) 80ms forwards;
+  @media (min-width: 769px) {
+    .sidebar {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+
+    .is-loaded .sidebar {
+      animation: sidebarSlideIn var(--dur-slow) var(--ease-smooth) 80ms forwards;
+    }
+
+    .nav-item {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+
+    .is-loaded .nav-item {
+      animation: navItemIn 420ms var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
+    }
   }
 
   .is-loaded .brand-logo {
@@ -22,15 +39,6 @@
 
   .is-loaded .brand-sparkle {
     animation: sparkleTwinkle 3.2s ease-in-out 400ms infinite;
-  }
-
-  .nav-item {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-
-  .is-loaded .nav-item {
-    animation: navItemIn 420ms var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
   }
 
   .page-header-icon,
