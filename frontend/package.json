@@ -6,7 +6,7 @@
   "description": "SpendWise AI — Smart Expense Categorization and Spending Analysis System (React Frontend)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview"
   },
   "dependencies": {

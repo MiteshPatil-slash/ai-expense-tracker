@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+build/
+
+# Python environments & caches
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+**/.env
+!.env.example
+
+# Vercel & editor/OS artifacts
+.vercel
+*.zip
+.DS_Store
+Thumbs.db
