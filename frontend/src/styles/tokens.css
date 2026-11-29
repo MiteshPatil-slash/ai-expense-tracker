@@ -1,0 +1,90 @@
+/* ==========================================================================
+   SpendWise AI — Design & Motion Tokens (8px Spacing System)
+   ========================================================================== */
+:root {
+  /* Brand & Accent Colors */
+  --color-primary: #7c3aed;
+  --color-primary-dark: #6d28d9;
+  --color-primary-light: #a78bfa;
+  --color-primary-soft: rgba(124, 58, 237, 0.12);
+
+  --color-pink: #ec4899;
+  --color-pink-tint: rgba(244, 114, 182, 0.16);
+  --color-lavender-tint: rgba(167, 139, 250, 0.18);
+  --color-mint: #10b981;
+  --color-mint-tint: rgba(52, 211, 153, 0.18);
+  --color-peach: #f97316;
+  --color-peach-tint: rgba(251, 146, 60, 0.18);
+  --color-sky: #38bdf8;
+  --color-sky-tint: rgba(56, 189, 248, 0.18);
+
+  /* Category Token Colors */
+  --cat-food: #f472b6;
+  --cat-transport: #38bdf8;
+  --cat-shopping: #a78bfa;
+  --cat-education: #34d399;
+  --cat-bills: #fbbf24;
+  --cat-entertainment: #c084fc;
+  --cat-groceries: #4ade80;
+  --cat-others: #fb923c;
+
+  /* Surfaces & Glassmorphism */
+  --bg-gradient-start: #ffffff;
+  --bg-gradient-mid: #f7f4ff;
+  --bg-gradient-end: #ede7ff;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --surface-border: rgba(255, 255, 255, 0.85);
+  --surface-border-subtle: rgba(139, 92, 246, 0.12);
+  --skeleton-base: rgba(148, 163, 184, 0.22);
+  --skeleton-shimmer: rgba(255, 255, 255, 0.72);
+
+  /* Text Colors */
+  --text-heading: #1e1b4b;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --text-on-primary: #ffffff;
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.12);
+
+  /* Typography */
+  --font-heading: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Poppins", system-ui, -apple-system, sans-serif;
+
+  /* 8px Spacing System */
+  --space-0-5: 4px;
+  --space-1: 8px;
+  --space-1-5: 12px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 88px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+
+  /* Diffused Shadows */
+  --shadow-sm: 0 4px 16px rgba(91, 33, 182, 0.06);
+  --shadow-card: 0 12px 32px -8px rgba(91, 33, 182, 0.08),
+    0 2px 8px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 22px 44px -10px rgba(109, 40, 217, 0.16),
+    0 6px 16px rgba(15, 23, 42, 0.05);
+  --shadow-pill: 0 10px 24px -6px rgba(124, 58, 237, 0.38);
+  --shadow-modal: 0 28px 64px -12px rgba(30, 27, 75, 0.24);
+
+  /* Motion Tokens */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+}

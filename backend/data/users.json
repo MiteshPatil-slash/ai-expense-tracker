@@ -1,0 +1,14 @@
+[
+  {
+    "id": "f2e5920b-9a32-4e6e-875e-39e1633ddbe5",
+    "fullName": "Mitesh Ganesh Patil",
+    "email": "miteshpatil251@gmail.com",
+    "password_hash": "scrypt:32768:8:1$8hopIlugUrNwFRUF$1778ef0f30b759979ffbf4fd62568e1471c31474f80dbdcfb878a5e6626fffddd0b668279ca61f5cdcb640a7efd478a06c1eb6f9166bc0fc15668687b74fe9cd",
+    "phone": "",
+    "occupation": "",
+    "institution": "",
+    "avatarUrl": "",
+    "created_at": "2026-11-28T17:47:07.663107+00:00",
+    "updated_at": "2026-11-28T18:58:56.157644+00:00"
+  }
+]

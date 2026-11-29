@@ -1,0 +1,250 @@
+/* ==========================================================================
+   SpendWise AI — Motion Choreography, Keyframes, Page Transitions & Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-loaded .bg-canvas {
+    animation: bgFadeIn var(--dur-slow) var(--ease-smooth) forwards;
+  }
+
+  .sidebar {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+
+  .is-loaded .sidebar {
+    animation: sidebarSlideIn var(--dur-slow) var(--ease-smooth) 80ms forwards;
+  }
+
+  .is-loaded .brand-logo {
+    animation: logoPop 520ms var(--ease-spring) 220ms both;
+  }
+
+  .is-loaded .brand-sparkle {
+    animation: sparkleTwinkle 3.2s ease-in-out 400ms infinite;
+  }
+
+  .nav-item {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  .is-loaded .nav-item {
+    animation: navItemIn 420ms var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
+  }
+
+  .page-header-icon,
+  .greeting-block {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .is-loaded .page-header-icon {
+    animation: fadeUp var(--dur-slow) var(--ease-smooth) 200ms forwards;
+  }
+
+  .is-loaded .greeting-block {
+    animation: fadeUp var(--dur-slow) var(--ease-smooth) 260ms forwards;
+  }
+
+  .is-loaded .wave-emoji.is-waving {
+    animation: emojiWave 1.4s ease-in-out 420ms 2;
+  }
+
+  .tabs-bar {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  .is-loaded .tabs-bar.is-visible {
+    animation: tabsSlideDown 460ms var(--ease-smooth) 460ms forwards;
+  }
+
+  /* Table Headers & Empty Illustrations */
+  .transactions-table th {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .is-loaded .transactions-table th {
+    animation: fadeUp 380ms var(--ease-smooth) var(--th-delay, 640ms) forwards;
+  }
+
+  .empty-illustration-wrap {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+
+  .is-loaded .empty-illustration-wrap {
+    animation: emptyIllusIn 560ms var(--ease-spring) 960ms forwards;
+  }
+
+  /* Scroll-Reveal Cards */
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-card.is-visible {
+    animation: cardReveal var(--dur-slow) var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
+  }
+
+  .insights-card.reveal-card,
+  .transactions-right-col .reveal-card {
+    transform: translateX(24px);
+  }
+
+  .insights-card.reveal-card.is-visible,
+  .transactions-right-col .reveal-card.is-visible {
+    animation: slideInRight var(--dur-slow) var(--ease-smooth) var(--stagger-delay, 0ms) forwards;
+  }
+
+  /* Empty Pills & Waiting Donut Shimmer */
+  .chart-empty-state .empty-pill {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  .is-loaded .chart-empty-state .empty-pill {
+    animation: emptyPillIn 520ms var(--ease-spring) 1050ms forwards,
+      emptyPillPulse 3.2s ease-in-out 1700ms infinite;
+  }
+
+  .donut-shimmer-arc {
+    animation: donutShimmerSpin 3.4s linear infinite;
+  }
+
+  /* Arrows */
+  .arrow-up-anim {
+    animation: arrowSlideUpIn 520ms var(--ease-spring) 650ms both,
+      arrowBounceUp 2.6s ease-in-out 1300ms infinite;
+  }
+
+  .arrow-down-anim {
+    animation: arrowSlideDownIn 520ms var(--ease-spring) 750ms both,
+      arrowBounceDown 2.6s ease-in-out 1400ms infinite;
+  }
+
+  /* Ambient Loops */
+  .decor-leaf-top-right { animation: leafSwayTop 7s ease-in-out infinite; }
+  .decor-leaf-sidebar { animation: leafSwaySidebar 6.5s ease-in-out infinite; }
+  .bell-icon { transform-origin: 50% 15%; animation: bellIdleRing 5s ease-in-out infinite; }
+  .notification-dot { animation: dotPulse 2s ease-in-out infinite; }
+  .ai-sparkle-icon svg, .card-title-icon svg { animation: aiSparkleIdle 6s ease-in-out infinite; }
+  .empty-illustration-float { animation: floatIdle 4s ease-in-out infinite; }
+  .empty-sparkle-1 { animation: sparkleTwinkle 2.8s ease-in-out 0ms infinite; }
+  .empty-sparkle-2 { animation: sparkleTwinkle 3.1s ease-in-out 700ms infinite; }
+  .floating-receipt { animation: receiptHover 4s ease-in-out infinite; }
+.budget-wallet-svg { animation: receiptHover 4.2s ease-in-out infinite; }
+  .receipt-shadow { animation: shadowSync 4s ease-in-out infinite; }
+  .sparkle-1 { animation: sparkleTwinkle 2.8s ease-in-out 0ms infinite; }
+  .sparkle-2 { animation: sparkleTwinkle 3.1s ease-in-out 600ms infinite; }
+  .sparkle-3 { animation: sparkleTwinkle 2.6s ease-in-out 1200ms infinite; }
+  .promo-card { animation: gradientShift 10s ease-in-out infinite; }
+  .btn-pulse-ring { animation: pulseRing 2.8s var(--ease-smooth) infinite; }
+  .skeleton-line::after, .skeleton-circle::after { animation: skeletonShimmer 1.6s linear infinite; }
+}
+
+/* Page Transitions */
+.page-view {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 250ms var(--ease-smooth), transform 250ms var(--ease-smooth);
+}
+
+.page-view.is-transitioning-out {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-view.is-transitioning-in {
+  animation: pageEnter 320ms var(--ease-smooth) forwards;
+}
+
+/* Keyframes */
+@keyframes bgFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sidebarSlideIn { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes logoPop { 0% { opacity: 0; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes navItemIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tabsSlideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardReveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes emptyIllusIn { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes emptyPillIn { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: scale(1); } }
+@keyframes emptyPillPulse { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+@keyframes donutShimmerSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes arrowSlideUpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes arrowSlideDownIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes arrowBounceUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes arrowBounceDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes iconWiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-10deg); } 65% { transform: rotate(8deg); } }
+@keyframes emojiWave { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(18deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(16deg); } 80% { transform: rotate(-6deg); } }
+@keyframes leafSwayTop { 0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); } 50% { transform: rotate(-3.5deg) translate3d(-4px, 5px, 0); } }
+@keyframes leafSwaySidebar { 0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); } 50% { transform: rotate(3deg) translate3d(4px, -4px, 0); } }
+@keyframes floatIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes receiptHover { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes shadowSync { 0%, 100% { transform: scale(1); opacity: 0.34; } 50% { transform: scale(0.84); opacity: 0.2; } }
+@keyframes sparkleTwinkle { 0%, 100% { transform: scale(0.82); opacity: 0.55; } 50% { transform: scale(1.18); opacity: 1; } }
+@keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes btnShineSweep { 0% { left: -100%; } 100% { left: 140%; } }
+@keyframes pulseRing { 0% { transform: scale(0.98); opacity: 0.6; } 70% { transform: scale(1.08, 1.22); opacity: 0; } 100% { transform: scale(1.08, 1.22); opacity: 0; } }
+@keyframes skeletonShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes bellIdleRing { 0%, 84%, 100% { transform: rotate(0deg); } 87% { transform: rotate(12deg); } 90% { transform: rotate(-10deg); } 93% { transform: rotate(7deg); } 96% { transform: rotate(-4deg); } }
+@keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.3); opacity: 1; } }
+@keyframes aiSparkleIdle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.12) rotate(12deg); } }
+@keyframes rippleExpand { to { transform: scale(3.5); opacity: 0; } }
+@keyframes modalFieldIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fieldShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+@keyframes pageEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Reduced Motion Accessibility Fallback */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+
+  .bg-canvas,
+  .sidebar,
+  .nav-item,
+  .page-header-icon,
+  .greeting-block,
+  .tabs-bar,
+  .transactions-table th,
+  .empty-illustration-wrap,
+  .reveal-card,
+  .insights-card,
+  .transactions-right-col .reveal-card,
+  .form-field,
+  .chart-empty-state .empty-pill {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .donut-shimmer-arc {
+    display: none;
+  }
+
+  .card:hover,
+  .tab-pill:hover,
+  .btn-empty-add:hover,
+  .btn-promo-add:hover,
+  .btn-save-settings:hover,
+  .avatar-upload-btn:hover,
+  .avatar-remove-btn:hover,
+  .icon-btn:hover,
+  .period-btn:hover,
+  .insight-item:hover,
+  .cat-insight-row:hover,
+  .quick-filter-row:hover {
+    transform: none !important;
+  }
+
+  .modal-dialog {
+    transform: none !important;
+  }
+}
