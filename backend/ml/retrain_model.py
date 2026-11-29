@@ -11,12 +11,8 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from ml.train_model import (  # noqa: E402
-    DATASET_PATH,
-    FEEDBACK_PATH,
-    MODEL_PATH,
-    train_and_evaluate,
-)
+from ml.common import DATASET_PATH, FEEDBACK_PATH, MODEL_PATH  # noqa: E402
+from ml.train_model import train_and_evaluate  # noqa: E402
 
 
 def retrain_with_feedback(

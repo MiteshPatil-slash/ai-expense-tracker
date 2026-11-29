@@ -8,7 +8,7 @@ import threading
 from pathlib import Path
 import joblib
 
-from ml.train_model import MODEL_PATH, preprocess_text
+from ml.common import MODEL_PATH, preprocess_text
 
 
 class ModelNotTrainedError(RuntimeError):
@@ -38,7 +38,12 @@ class ExpenseCategoryPredictor:
         current_mtime = self.model_path.stat().st_mtime
         with self._lock:
             if self._artifact is None or self._loaded_mtime != current_mtime:
-                loaded = joblib.load(self.model_path)
+                try:
+                    loaded = joblib.load(self.model_path)
+                except Exception as exc:
+                    raise ModelNotTrainedError(
+                        "Unable to load trained expense categorization model."
+                    ) from exc
                 if isinstance(loaded, dict) and "pipeline" in loaded:
                     self._artifact = loaded
                 else:

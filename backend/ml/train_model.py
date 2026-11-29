@@ -3,7 +3,6 @@ Trains and evaluates SpendWise AI's TF-IDF + Logistic Regression expense classif
 Run directly via: python ml/train_model.py (from backend/)
 """
 
-import re
 import sys
 from pathlib import Path
 
@@ -26,23 +25,15 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from ml.common import (  # noqa: E402
+    DATASET_PATH,
+    FEEDBACK_PATH,
+    MODEL_DIR,
+    MODEL_PATH,
+    RANDOM_SEED,
+    preprocess_text,
+)
 from utils.validators import ALLOWED_CATEGORIES  # noqa: E402
-
-ML_DIR = Path(__file__).resolve().parent
-DATASET_PATH = ML_DIR / "dataset" / "expense_training.csv"
-FEEDBACK_PATH = ML_DIR / "dataset" / "user_feedback.csv"
-MODEL_DIR = ML_DIR / "models"
-MODEL_PATH = MODEL_DIR / "expense_classifier.joblib"
-
-RANDOM_SEED = 42
-
-
-def preprocess_text(text: str) -> str:
-    """Normalize description text consistently for training and inference."""
-    cleaned = str(text or "").strip().lower()
-    cleaned = re.sub(r"[^a-z0-9\s]", " ", cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return cleaned
 
 
 def load_and_clean_csv(csv_path: Path) -> pd.DataFrame:

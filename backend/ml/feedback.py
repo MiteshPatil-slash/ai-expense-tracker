@@ -8,7 +8,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ml.train_model import FEEDBACK_PATH, preprocess_text
+from ml.common import FEEDBACK_PATH, preprocess_text
 from utils.validators import ALLOWED_CATEGORIES
 
 FEEDBACK_COLUMNS = [
