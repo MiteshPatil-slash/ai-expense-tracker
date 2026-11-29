@@ -221,7 +221,7 @@ ul {
   min-width: 0;
 }
 
-.sidebar-close-btn {
+.icon-btn.sidebar-close-btn {
   display: none;
   width: 34px;
   height: 34px;
@@ -2746,15 +2746,25 @@ ul {
 @media (max-width: 768px) {
   body.drawer-open { overflow: hidden; }
   .hamburger-btn { display: inline-flex; }
-  .sidebar-close-btn { display: grid; }
+  .icon-btn.sidebar-close-btn { display: grid; }
   .sidebar {
     opacity: 1;
     animation: none;
     transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
     width: min(var(--sidebar-width), 84vw);
     box-shadow: var(--shadow-modal);
+    transition: transform var(--dur-base) var(--ease-smooth), visibility 0s linear var(--dur-base);
   }
-  .sidebar.is-drawer-open { transform: translateX(0); animation: none; opacity: 1; }
+  .sidebar.is-drawer-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    animation: none;
+    opacity: 1;
+    transition: transform var(--dur-base) var(--ease-smooth), visibility 0s linear 0s;
+  }
   .sidebar .nav-item { opacity: 1; transform: none; animation: none; }
   .main-content { margin-left: 0; width: 100%; padding: var(--space-2) var(--space-2) var(--space-4); }
   .top-header { flex-wrap: wrap; gap: var(--space-1-5); margin-bottom: var(--space-2); }

@@ -151,6 +151,8 @@ export default function Sidebar({
                 type="button"
                 className={`nav-item ${isActive ? "is-active" : ""}`}
                 style={{ "--stagger-delay": `${160 + index * 60}ms` }}
+                aria-label={item.label}
+                title={item.label}
                 aria-current={isActive ? "page" : undefined}
                 onClick={(event) => handleNavClick(item, event)}
               >
